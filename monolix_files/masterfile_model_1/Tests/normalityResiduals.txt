@@ -1,0 +1,7 @@
+residuals,statistics,p-value,test
+IWRES_yIFN1,0.963221,1.93807e-11,Shapiro-Wilk
+PWRES_yIFN1,0.955571,2.88199e-12,Shapiro-Wilk
+NPDE_yIFN1,0.989043,0.000235463,Shapiro-Wilk
+IWRES_yIFN13,0.980959,7.97218e-05,Shapiro-Wilk
+PWRES_yIFN13,0.992494,0.189791,Shapiro-Wilk
+NPDE_yIFN13,0.992407,0.182568,Shapiro-Wilk

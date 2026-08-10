@@ -1,0 +1,59 @@
+DESCRIPTION: Model #1 for human challenge data. Both viral load and IFN-1+3 measurements are used for inference.
+
+INPUT:
+
+[LONGITUDINAL]
+input = {beta, eta, phiV_exp, dI, alphaE, alphaX_exp, thetaE_exp, dX, tau, phiX_exp, E0_exp, V0_exp, X0_exp}
+
+EQUATION:
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; SPECIFIC SETTINGS AND INITIAL CONDITIONS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; t0 is a reserved key-word (initiation of therapy)
+
+t0 = 0
+n  = 4
+
+; Initial conditions
+
+V_0 = 10^(V0_exp)
+E_0 = 10^(E0_exp)
+X_0 = 10^(X0_exp)
+
+; Parameter settings
+
+alphaX  = 10^(alphaX_exp)
+thetaE  = 10^(thetaE_exp)
+phiX    = 10^(phiX_exp)
+lambdaX = (10^(X0_exp))*dX
+phiV    = 10^(phiV_exp)
+
+;;;;;;;;;;;;;;;;
+; SYSTEM OF ODES
+;;;;;;;;;;;;;;;;
+
+if t < tau
+    V_slope = 0
+    E_slope = 0
+    X_slope = 0
+else
+    V_slope = beta*(1 - (eta*V)/(phiV + V))*V*((phiX^n)/((phiX^n) + X^n)) - E*V - dI*V
+    E_slope = alphaE*E*V/(thetaE + V)
+    X_slope = lambdaX + alphaX*V - dX*X
+end
+
+ddt_V = V_slope
+ddt_E = E_slope
+ddt_X = X_slope
+
+;;;;;;;;;;;;;;;;;;
+; OUTPUT VARIABLES
+;;;;;;;;;;;;;;;;;;
+
+y_V = log10(max(V, 0.000001))
+y_X = log10(X)
+
+OUTPUT:
+output = {y_V, y_X}

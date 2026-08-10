@@ -1,0 +1,157 @@
+********************************************************************************
+*                          masterfile_model_1.mlxtran                          *
+*                           at                                                 *
+*                          Monolix version : 2021R1                            *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)
+beta_pop       :                      14.7      2.12      14.4
+eta_pop        :                     0.659    0.0898      13.6
+phiV_exp_pop   :                      5.57     0.138      2.48
+dI_pop         :                         1                    
+alphaE_pop     :                      2.25     0.114      5.09
+alphaX_exp_pop :                     -5.74   0.00852     0.148
+thetaE_exp_pop :                         6                    
+dX_pop         :                      0.69    0.0865      12.5
+tau_pop        :                      1.85                    
+phiX_exp_pop   :                      1.84    0.0712      3.88
+E0_exp_pop     :                        -5                    
+V0_exp_pop     :                     -1.48                    
+X0_exp_pop     :                     0.755    0.0665      8.81
+
+Standard Deviation of the Random Effects -
+omega_beta     :                     0.442     0.123      27.8
+omega_eta      :                     0.741       0.3      40.5
+omega_phiV_exp :                    0.0718     0.111       154
+omega_alphaE   :                     0.195    0.0396      20.3
+omega_dX       :                     0.309    0.0941      30.5
+omega_tau      :                      0.53                    
+omega_phiX_exp :                     0.216    0.0576      26.7
+omega_X0_exp   :                     0.227    0.0673      29.6
+
+Error Model Parameters -------------------
+aIFN1          :                      1.34    0.0508      3.79
+aIFN13         :                     0.377    0.0203      5.38
+
+Elapsed time (seconds):  1.6e+02
+Exploratory phase iterations:      241 (Autostop)
+Smoothing phase iterations:        129 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                   min        Q1    median        Q3       max
+beta       :      8.38      11.1      15.7      18.6        31
+eta        :     0.433     0.608     0.693     0.749     0.827
+phiV_exp   :      5.54      5.57      5.58      5.59       5.6
+dI         :         1         1         1         1         1
+alphaE     :      1.62      1.92      2.28      2.49      3.54
+alphaX_exp :     -5.74     -5.74     -5.74     -5.74     -5.74
+thetaE_exp :         6         6         6         6         6
+dX         :     0.359     0.598       0.7     0.846      1.01
+tau        :     0.712      1.37      1.92      2.28      6.37
+phiX_exp   :       1.5      1.72      1.81      2.02      2.06
+E0_exp     :        -5        -5        -5        -5        -5
+V0_exp     :     -1.48     -1.48     -1.48     -1.48     -1.48
+X0_exp     :     0.299     0.631     0.744     0.868      1.05
+
+Elapsed time (seconds):       17
+Iterations:       91 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                   min        Q1    median        Q3       max
+beta       :      8.01      10.7      15.3      18.5      31.2
+eta        :     0.432     0.609     0.689     0.746     0.825
+phiV_exp   :      5.53      5.56      5.57      5.58       5.6
+dI         :         1         1         1         1         1
+alphaE     :      1.62      1.88      2.27       2.5      3.58
+alphaX_exp :     -5.74     -5.74     -5.74     -5.74     -5.74
+thetaE_exp :         6         6         6         6         6
+dX         :     0.343     0.587     0.694     0.846      1.02
+tau        :     0.701      1.38      1.91      2.31       6.4
+phiX_exp   :      1.51      1.72      1.83      2.04      2.08
+E0_exp     :        -5        -5        -5        -5        -5
+V0_exp     :     -1.48     -1.48     -1.48     -1.48     -1.48
+X0_exp     :      0.34      0.64      0.74     0.875      1.07
+
+Elapsed time (seconds):        2
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+      beta_pop         1
+       eta_pop   0.48904         1
+  phiV_exp_pop   0.20716   0.45902         1
+    alphaE_pop  0.072957  0.071086 -0.023587         1
+alphaX_exp_pop  0.017431   0.15589    0.6247 -0.056145         1
+        dX_pop   0.22956    0.1273  -0.40399 -0.015944  -0.29845         1
+  phiX_exp_pop   0.29886    0.4563   0.12686  0.037662  0.036813   0.18352         1
+    X0_exp_pop -0.023326 -0.035889 -0.076546   0.01776 -0.031773  0.080864 0.0090276         1
+    omega_beta   0.26388   0.26217    0.4401 0.0093603   0.24105 -0.054628   0.10473 -0.024975         1
+     omega_eta -0.039234  -0.23508   0.24693 -0.039357   0.17591   -0.1666 -0.099608  0.016623   0.28608         1
+omega_phiV_exp -0.038578  -0.22023  -0.80448  0.051356  -0.72655   0.39906 -0.019171  0.058572  -0.34655  -0.22352         1
+  omega_alphaE  0.079747   0.12099   0.16793 -0.038384   0.11369-0.0018987   0.05796 -0.022466     0.101  0.042522  -0.15498         1
+      omega_dX   0.13002 0.0013146  -0.10222 -0.045929 -0.025985   0.35494   0.02885  0.013983   0.13609   0.10362  0.054528 -0.040273         1
+omega_phiX_exp  0.045592  -0.16313  -0.14428  0.031315  -0.16565   0.11153  0.024782  0.027669  0.065152   0.26178   0.19601 -0.024294   0.11325         1
+  omega_X0_exp  0.059438   0.15385   0.40094 -0.029072   0.31518  -0.15983  0.061091 -0.056664   0.16593   0.10649  -0.44873  0.099126 0.0012673  -0.08011         1
+         aIFN1   0.06243  0.098645 -0.033725  0.070898 -0.048222  0.033669  0.046956 0.0053929  -0.10949  -0.20312  0.045942 -0.035912  -0.13805 -0.054624 -0.035145         1
+        aIFN13 -0.072172  0.069085   0.17014 -0.042885   0.13139  -0.15566 -0.040615 -0.014655-0.0076679 -0.075353  -0.14507  0.036326  -0.15517  -0.25247 0.0060638 -0.030744         1
+
+                               min       max   max/min
+Eigen values           :      0.13       3.5        28
+
+Elapsed time (seconds):  1.2e+03
+Iterations:     5944 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :        2171.25
+Akaike Information Criteria               (AIC) :        2205.25
+Corrected Bayesian Information Criteria  (BICc) :        2258.98
+Bayesian Information Criteria             (BIC) :        2220.39
+
+Elapsed time                          (seconds) :          19.32
+CPU time                              (seconds) :          19.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 0.281
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 18
+Number of observations (obsid IFN1): 270
+Number of observations (obsid IFN13): 270
+Number of observations (obsid IFN3): 270
+Number of observations (obsid VL): 584
+Number of doses: 0
+

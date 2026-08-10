@@ -1,0 +1,9 @@
+eta,statistics,p-value
+eta_beta,0.959454,0.868089
+eta_eta,0.932185,0.119482
+eta_phiV_exp,0.929783,0.159008
+eta_alphaE,0.964897,0.999171
+eta_dX,0.955263,0.622864
+eta_tau,0.951499,0.112191
+eta_phiX_exp,0.95201,0.519035
+eta_X0_exp,0.948566,0.452415

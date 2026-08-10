@@ -1,0 +1,9 @@
+parameter,statistics,p-value,test
+beta,0.959454,0.868089,Shapiro-Wilk
+eta,0.932185,0.119482,Shapiro-Wilk
+phiV_exp,0.929783,0.159008,Shapiro-Wilk
+alphaE,0.964897,0.999171,Shapiro-Wilk
+dX,0.955263,0.622864,Shapiro-Wilk
+tau,0.951499,0.112191,Shapiro-Wilk
+phiX_exp,0.95201,0.519035,Shapiro-Wilk
+X0_exp,0.948566,0.452415,Shapiro-Wilk

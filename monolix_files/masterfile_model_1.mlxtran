@@ -1,0 +1,95 @@
+<DATAFILE>
+
+[FILEINFO]
+file='masterData_qPCR_IFN.csv'
+delimiter = comma
+header = {ID, TIME, OBS_ID, OBSERVATION, LOG10_OBSERVATION, LIMIT, CENS}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+OBS_ID = {use=observationtype}
+LOG10_OBSERVATION = {use=observation, name={yIFN1, yIFN13, yIFN3, yVL}, yname={'IFN1', 'IFN13', 'IFN3', 'VL'}, type={continuous, continuous, continuous, continuous}}
+LIMIT = {use=limit}
+CENS = {use=censored}
+
+<MODEL>
+
+[INDIVIDUAL]
+input = {E0_exp_pop, V0_exp_pop, X0_exp_pop, omega_X0_exp, alphaE_pop, omega_alphaE, alphaX_exp_pop, beta_pop, omega_beta, dI_pop, dX_pop, omega_dX, eta_pop, omega_eta, phiV_exp_pop, omega_phiV_exp, phiX_exp_pop, omega_phiX_exp, tau_pop, omega_tau, thetaE_exp_pop}
+
+DEFINITION:
+E0_exp = {distribution=normal, typical=E0_exp_pop, no-variability}
+V0_exp = {distribution=normal, typical=V0_exp_pop, no-variability}
+X0_exp = {distribution=normal, typical=X0_exp_pop, sd=omega_X0_exp}
+alphaE = {distribution=logNormal, typical=alphaE_pop, sd=omega_alphaE}
+alphaX_exp = {distribution=normal, typical=alphaX_exp_pop, no-variability}
+beta = {distribution=logNormal, typical=beta_pop, sd=omega_beta}
+dI = {distribution=logNormal, typical=dI_pop, no-variability}
+dX = {distribution=logNormal, typical=dX_pop, sd=omega_dX}
+eta = {distribution=logitNormal, typical=eta_pop, sd=omega_eta}
+phiV_exp = {distribution=normal, typical=phiV_exp_pop, sd=omega_phiV_exp}
+phiX_exp = {distribution=normal, typical=phiX_exp_pop, sd=omega_phiX_exp}
+tau = {distribution=logNormal, typical=tau_pop, sd=omega_tau}
+thetaE_exp = {distribution=normal, typical=thetaE_exp_pop, no-variability}
+
+[LONGITUDINAL]
+input = {aIFN1, aIFN13}
+
+file = 'modelFile_model_1.txt'
+
+DEFINITION:
+yIFN1 = {distribution=normal, prediction=y_V, errorModel=constant(aIFN1)}
+yIFN13 = {distribution=normal, prediction=y_X, errorModel=constant(aIFN13)}
+
+<FIT>
+data = {yVL, yIFN13}
+model = {yIFN1, yIFN13}
+
+<PARAMETER>
+E0_exp_pop = {value=-5, method=FIXED}
+V0_exp_pop = {value=-1.48, method=FIXED}
+X0_exp_pop = {value=0.77, method=MLE}
+aIFN1 = {value=1, method=MLE}
+aIFN13 = {value=1, method=MLE}
+alphaE_pop = {value=1.5, method=MLE}
+alphaX_exp_pop = {value=-5.72, method=MLE}
+beta_pop = {value=11, method=MLE}
+dI_pop = {value=1, method=FIXED}
+dX_pop = {value=0.67, method=MLE}
+eta_pop = {value=0.66, method=MLE}
+omega_X0_exp = {value=1, method=MLE}
+omega_alphaE = {value=1, method=MLE}
+omega_beta = {value=1, method=MLE}
+omega_dX = {value=1, method=MLE}
+omega_eta = {value=1, method=MLE}
+omega_phiV_exp = {value=1, method=MLE}
+omega_phiX_exp = {value=1, method=MLE}
+omega_tau = {value=0.53, method=FIXED}
+phiV_exp_pop = {value=3.98, method=MLE}
+phiX_exp_pop = {value=1.73, method=MLE}
+tau_pop = {value=1.85, method=FIXED}
+thetaE_exp_pop = {value=6, method=FIXED}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+plotResult(method = {indfits, parameterdistribution, covariancemodeldiagnosis, covariatemodeldiagnosis, obspred, vpc, residualsscatter, residualsdistribution, randomeffects, saemresults })
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'masterfile_model_1'
+
+POPULATION:
+smoothingiterations = 2000
+exploratoryiterations = 2000
+simulatedannealingiterations = 2000
+omegatau = 0.9
+
+FIM:
+maxiterations = 10000
+
